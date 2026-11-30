@@ -3,7 +3,7 @@
 // Kod nie łączy się z żadnym serwerem – tylko rysuje animację w widżecie.
 (function () {
   // ---------- USTAWIENIA ----------
-  var USER = window.FC_USER="A:$(user) B:{user} C:{{user}} D:%user%"; // nick przekazany z BotRixa
+  var USER = window.FC_USER || ""; // nick przekazany z BotRixa
   var HOLD_MS = 7000;        // jak długo karteczka jest widoczna (ms)
   var FORTUNES = [
     "",
