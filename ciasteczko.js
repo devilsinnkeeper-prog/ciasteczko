@@ -59,10 +59,10 @@
     "#" + ID + "{position:fixed;inset:0;pointer-events:none;z-index:99999;font-family:Georgia,'Times New Roman',serif}" +
     "#" + ID + " .st{position:absolute;left:50%;top:55%;width:0;height:0}" +
     "#" + ID + " .ck{position:absolute;left:-160px;top:-110px;width:320px;height:220px;transform:scale(0);opacity:0;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}" +
-    "#" + ID + " .hf{position:absolute;top:0;width:160px;height:220px;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .5s}" +
+    "#" + ID + " .hf{position:absolute;top:0;width:320px;height:220px;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .5s}" +
     "#" + ID + " .hf svg{width:100%;height:100%;overflow:visible}" +
-    "#" + ID + " .l{left:0;transform-origin:100% 70%}" +
-    "#" + ID + " .r{left:160px;transform-origin:0% 70%}" +
+    "#" + ID + " .l{left:0;transform-origin:45% 60%}" +
+    "#" + ID + " .r{left:0;transform-origin:55% 60%}" +
     "#" + ID + " .ck.pop{animation:" + ID + "pop .6s cubic-bezier(.3,1.6,.5,1) forwards}" +
     "#" + ID + " .ck.shk{opacity:1;transform:scale(1);animation:" + ID + "shk .9s ease-in-out}" +
     "#" + ID + " .ck.brk,#" + ID + " .ck.gone{opacity:1;transform:scale(1)}" +
@@ -87,16 +87,27 @@
     "#" + ID + " .cr{position:absolute;border-radius:40%}" +
     "#" + ID + " .sp{position:absolute;color:#ffd76a;font-size:22px;text-shadow:0 0 8px rgba(255,215,106,.9)}";
 
-  var half =
-    '<svg viewBox="0 0 160 220"><defs><linearGradient id="' + ID + 'g" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="#f6cf7f"/><stop offset=".55" stop-color="#e2a24a"/><stop offset="1" stop-color="#b8752a"/></linearGradient></defs>' +
-    '<g TRANSFORM>' +
-    '<path d="M161,35 C95,32 30,80 8,165 C35,195 90,198 122,178 C140,166 152,152 161,140 Z" fill="url(#' + ID + 'g)" stroke="#a2651f" stroke-width="3" stroke-linejoin="round"/>' +
-    '<path d="M161,48 C130,75 124,118 150,150" fill="none" stroke="#a2651f" stroke-width="4" opacity=".55" stroke-linecap="round"/>' +
-    '<path d="M150,58 C128,82 124,112 140,138" fill="none" stroke="#fff0c0" stroke-width="3" opacity=".35" stroke-linecap="round"/>' +
-    '<path d="M40,120 C55,85 85,58 120,48" fill="none" stroke="#fff3c9" stroke-width="6" stroke-linecap="round" opacity=".55"/>' +
-    '<circle cx="70" cy="140" r="2.5" fill="#b8752a" opacity=".6"/><circle cx="95" cy="110" r="2" fill="#b8752a" opacity=".6"/>' +
-    '<circle cx="50" cy="170" r="2" fill="#b8752a" opacity=".6"/></g></svg>';
+  // okrągłe ciasteczko z kawałkami czekolady, pękające wzdłuż zygzaka
+  var CRACK = "L152,182 L173,148 L147,112 L171,76 L150,42 Z";
+  function half(side) {
+    var cid = ID + side;
+    var d = "M160,10 A100,100 0 0 " + (side === "l" ? 0 : 1) + " 160,210 " + CRACK;
+    return '<svg viewBox="0 0 320 220"><defs>' +
+      '<radialGradient id="' + cid + 'g" cx="45%" cy="40%" r="60%">' +
+      '<stop offset="0" stop-color="#f4cd85"/><stop offset=".7" stop-color="#e0a352"/><stop offset="1" stop-color="#b9772f"/></radialGradient>' +
+      '<clipPath id="' + cid + 'c"><path d="' + d + '"/></clipPath></defs>' +
+      '<g clip-path="url(#' + cid + 'c)">' +
+      '<circle cx="160" cy="110" r="100" fill="url(#' + cid + 'g)"/>' +
+      '<path d="M95,60 A80,80 0 0 1 150,32" fill="none" stroke="#fff3c9" stroke-width="7" stroke-linecap="round" opacity=".5"/>' +
+      '<g fill="#5b3418">' +
+      '<ellipse cx="112" cy="72" rx="10" ry="8"/><ellipse cx="205" cy="62" rx="9" ry="7"/>' +
+      '<ellipse cx="88" cy="140" rx="11" ry="8"/><ellipse cx="140" cy="165" rx="9" ry="8"/>' +
+      '<ellipse cx="218" cy="135" rx="10" ry="9"/><ellipse cx="185" cy="100" rx="8" ry="7"/>' +
+      '<ellipse cx="122" cy="118" rx="7" ry="6"/><ellipse cx="190" cy="180" rx="8" ry="6"/>' +
+      '<ellipse cx="240" cy="95" rx="6" ry="5"/><ellipse cx="80" cy="100" rx="6" ry="5"/></g>' +
+      '<g fill="#b9772f" opacity=".5"><circle cx="100" cy="185" r="2"/><circle cx="230" cy="170" r="2"/><circle cx="160" cy="45" r="2"/></g></g>' +
+      '<path d="' + d + '" fill="none" stroke="#9c5f22" stroke-width="3" stroke-linejoin="round"/></svg>';
+  }
 
   var root = document.createElement("div");
   root.id = ID;
@@ -112,7 +123,7 @@
   slip.className = "sl";
   var who = document.createElement("div");
   who.className = "who";
-  who.textContent = "🥠 " + (USER ? "Wróżba dla " + USER : "Twoja wróżba");
+  who.textContent = "🍪 " + (USER ? "Wróżba dla " + USER : "Twoja wróżba");
   var tx = document.createElement("div");
   tx.className = "tx";
   var lk = document.createElement("div");
@@ -122,8 +133,8 @@
   var ck = document.createElement("div");
   ck.className = "ck";
   ck.innerHTML =
-    '<div class="hf l">' + half.replace("TRANSFORM", "") + "</div>" +
-    '<div class="hf r">' + half.replace("TRANSFORM", 'transform="translate(160,0) scale(-1,1)"') + "</div>";
+    '<div class="hf l">' + half("l") + "</div>" +
+    '<div class="hf r">' + half("r") + "</div>";
   st.appendChild(slip);
   st.appendChild(ck);
 
