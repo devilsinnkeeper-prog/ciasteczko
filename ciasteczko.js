@@ -6,7 +6,7 @@
   var USER = window.FC_USER || ""; // nick przekazany z BotRixa
   var HOLD_MS = 7000;        // jak długo karteczka jest widoczna (ms)
   var FORTUNES = [
-    "",
+    "Testowa",
     "Twój kolejny ruch będzie spektakularny. Auć.",
     "W Twoim życiu pojawi się ktoś wyjątkowy.",
     "Gwiazdy mówią jasno: jeszcze tylko godzinka.",
@@ -45,7 +45,7 @@
     "Słuchaj intuicji. Ona zwykle ma rację.",
     "Dziś jest dobry dzień, żeby spróbować czegoś nowego.",
     "Los rzuca kostką na Twoją korzyść.",
-    "Niespodzianka czai się tuż za rogiem. Bądź gotów(-owa)!"
+    "Niespodzianka czai się tuż za rogiem. Bądź gotów(-owa)!",
     "Gdy nadejdzie czas białego zimna nie jedz żółtego śniegu.",
     "Pachnie dobrym lootem.",
     "Masz szansę wbić level, nie spartacz tego!",
