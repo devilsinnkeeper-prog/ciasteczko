@@ -3,34 +3,34 @@
 // Kod nie łączy się z żadnym serwerem – tylko rysuje animację w widżecie.
 (function () {
   // ---------- USTAWIENIA ----------
-  var USER = window.FC_USER || ""; // nick przekazany z BotRixa
+  var USER = window.FC_USER="$(user)"; // nick przekazany z BotRixa
   var HOLD_MS = 7000;        // jak długo karteczka jest widoczna (ms)
   var FORTUNES = [
-    "Dziś szczęście uśmiechnie się do Ciebie… ale najpierw sprawdzi, czy masz przekąski.",
-    "Twój następny ruch będzie legendarny. Albo przynajmniej zabawny.",
-    "Wkrótce spotkasz kogoś wyjątkowego. Spójrz w lustro.",
-    "Gwiazdy mówią: jeszcze jedna gierka.",
-    "Odwaga to nie brak strachu, tylko klikanie mimo lagów.",
-    "W najbliższych dniach czeka Cię miła niespodzianka.",
-    "Twój czat Cię kocha. Nawet jeśli tego nie pisze.",
+    "",
+    "Twój kolejny ruch będzie spektakularny. Auć.",
+    "W Twoim życiu pojawi się ktoś wyjątkowy.",
+    "Gwiazdy mówią jasno: jeszcze tylko godzinka.",
+    "Odwaga to pójść na ciężki spot mimo lagów.",
+    "W najbliższych dniach czeka Cię niespodzianka. Zapłaciłeś wszystkie mandaty?",
+    "Zamknij oczy i mapclick.",
     "Kto rano wstaje, ten ma dłuższy stream.",
-    "Szczęśliwe liczby nie istnieją. Szczęśliwe ciasteczka – owszem.",
-    "Pewien sekret wkrótce wyjdzie na jaw. Prawdopodobnie przez przypadek na streamie.",
+    "Szczęśliwe liczby nie istnieją. Szczęśliwe ciasteczka - też.",
+    "Pewien sekret wkrótce wyjdzie na jaw. Prawdopodobnie przez przypadek, na streamie.",
     "Wielkie rzeczy zaczynają się od małych punktów kanału.",
     "Nie licz wygranych. Licz dobre chwile.",
-    "Dziś unikaj spoilerów i kałuż.",
-    "Twoja aura świeci jaśniej niż RGB w tym pokoju.",
-    "Ktoś myśli o Tobie z sympatią. To ciasteczko.",
+    "Dziś unikaj spoilerów.",
+    "Las... Zapach drewna... Czy to czas na deskę?.",
+    "Ktoś myśli o Tobie. Czyżby Henricus?",
     "Spodziewaj się nieoczekiwanego. Ale nie tego.",
-    "Najlepsza decyzja dnia jeszcze przed Tobą.",
+    "Najgorsza decyzja dnia jeszcze przed Tobą.",
     "Masz w sobie więcej mocy, niż sądzisz. I więcej punktów kanału.",
-    "Odpocznij. Nawet bossowie mają przerwę między fazami.",
-    "Ta wróżba jest pusta, bo Twoja przyszłość jest jeszcze niezapisana.",
+    "Odpocznij. Nawet boss ma cooldown 20h.",
+    "Ta wróżba jest pusta.",
     "Dziś wszystko Ci wyjdzie. No, prawie wszystko.",
     "Twój kubek kawy dziś się nie wyleje. Prawdopodobnie.",
     "Ktoś na czacie właśnie się do Ciebie uśmiechnął.",
     "Szykuje się dobry tydzień. Zacznij od drzemki.",
-    "Nie każda przegrana to porażka. Czasem to content.",
+    "Nie każda deska to porażka. Czasem to content.",
     "Wkrótce dostaniesz wiadomość, która poprawi Ci humor.",
     "Twoje marzenie jest bliżej, niż myślisz. Idź po nie.",
     "Dobra energia wraca. Rozdawaj ją hojnie.",
@@ -46,6 +46,11 @@
     "Dziś jest dobry dzień, żeby spróbować czegoś nowego.",
     "Los rzuca kostką na Twoją korzyść.",
     "Niespodzianka czai się tuż za rogiem. Bądź gotów(-owa)!"
+    "Gdy nadejdzie czas białego zimna nie jedz żółtego śniegu.",
+    "Pachnie dobrym lootem.",
+    "Masz szansę wbić level, nie spartacz tego!",
+    "Podaruj sobie odrobinę luksusu.",
+    "Pamiętaj o nawodnieniu!"
   ];
   // --------------------------------
 
